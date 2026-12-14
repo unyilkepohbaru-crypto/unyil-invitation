@@ -49,6 +49,7 @@ function openThemeGallery(theme){
 function previewDesign(n){
  activeDesign=String(n);designGrid.classList.add('hidden');selectedPreview.classList.remove('hidden');
  themeArt.dataset.theme=activeTheme;themeArt.dataset.design=activeDesign;
+ themeArt.innerHTML='<div class="preview-spread"><div class="sample-page sample-cover"><i>THE WEDDING OF</i><strong>Ayu &amp; Bima</strong><small>MINGGU, 20 JUNI 2027</small><em>SAMPUL DEPAN</em></div><div class="sample-page sample-inside"><i>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</i><strong>Ayu &amp; Bima</strong><small>Dengan memohon rahmat dan restu, kami mengundang Anda.</small><em>ISI UNDANGAN</em></div></div>';
  themeTitle.textContent='Pratinjau desain';
  themeDescription.textContent='Pastikan desain ini sesuai sebelum digunakan.';
  selectedDesignName.textContent=(themeNames[activeTheme]||activeTheme)+' — '+designNames[n-1];
