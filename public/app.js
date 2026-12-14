@@ -24,9 +24,25 @@ function openThemeGallery(theme){
  designGrid.innerHTML='';
  for(let n=1;n<=4;n++){
   const card=document.createElement('button');card.type='button';card.className='theme-design-card';
-  const art=document.createElement('span');art.className='theme-design-art theme-art theme-art-'+n;art.dataset.theme=theme;
+  const art=document.createElement('span');art.className='theme-design-art theme-art theme-art-'+n;art.dataset.theme=theme;art.dataset.design=String(n);
+  const samples=document.createElement('span');samples.className='theme-samples';
+  const cover=document.createElement('span');cover.className='sample-page sample-cover';
+  const coverTop=document.createElement('i');coverTop.textContent='THE WEDDING OF';
+  const coverNames=document.createElement('strong');coverNames.textContent='Ayu & Bima';
+  const coverDate=document.createElement('small');coverDate.textContent='MINGGU, 20 JUNI 2027';
+  cover.append(coverTop,coverNames,coverDate);
+  const inside=document.createElement('span');inside.className='sample-page sample-inside';
+  const insideTop=document.createElement('i');insideTop.textContent='بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم';
+  const insideNames=document.createElement('strong');insideNames.textContent='Ayu & Bima';
+  const insideText=document.createElement('small');insideText.textContent='Dengan memohon rahmat dan restu, kami mengundang Anda.';
+  inside.append(insideTop,insideNames,insideText);
+  samples.append(cover,inside);art.append(samples);
+  const labels=document.createElement('span');labels.className='sample-labels';
+  const l1=document.createElement('small');l1.textContent='SAMPUL DEPAN';
+  const l2=document.createElement('small');l2.textContent='ISI UNDANGAN';
+  labels.append(l1,l2);
   const label=document.createElement('b');label.textContent=(themeNames[theme]||theme)+' '+designNames[n-1];
-  card.append(art,label);card.addEventListener('click',()=>previewDesign(n));designGrid.append(card);
+  card.append(art,labels,label);card.addEventListener('click',()=>previewDesign(n));designGrid.append(card);
  }
  themeOverlay.classList.remove('hidden');
 }
