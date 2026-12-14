@@ -22,7 +22,7 @@ app.post('/api/invitations', (req,res)=>{
   if(names.length>1000) return res.status(400).json({error:'Maksimal 1000 nama tamu per undangan.'});
   const id=nanoid(10), db=readDB();
   const recipients=names.map(name=>({id:nanoid(9),name}));
-  db[id]={id,createdAt:new Date().toISOString(),theme:b.theme||'jawa-klasik',themeDesign:b.themeDesign||'1',couple:b.couple,date:b.date,time:b.time||'',venue:b.venue,address:b.address||'',maps:b.maps||'',story:b.story||'',message:b.message||'',photo:b.photo||'',qris:b.qris||'',bankName:b.bankName||'',accountName:b.accountName||'',accountNumber:b.accountNumber||'',walletOwner:b.walletOwner||'',walletDANA:b.walletDANA||'',walletOVO:b.walletOVO||'',walletShopeePay:b.walletShopeePay||'',recipients};
+  db[id]={id,createdAt:new Date().toISOString(),eventType:b.eventType||'wedding',theme:b.theme||'jawa-klasik',themeDesign:b.themeDesign||'1',couple:b.couple,date:b.date,time:b.time||'',venue:b.venue,address:b.address||'',maps:b.maps||'',story:b.story||'',message:b.message||'',photo:b.photo||'',qris:b.qris||'',bankName:b.bankName||'',accountName:b.accountName||'',accountNumber:b.accountNumber||'',walletOwner:b.walletOwner||'',walletDANA:b.walletDANA||'',walletOVO:b.walletOVO||'',walletShopeePay:b.walletShopeePay||'',recipients};
   writeDB(db);
   const base=req.protocol+'://'+req.get('host');
   res.json({ok:true,count:recipients.length,links:recipients.map(r=>({name:r.name,url:base+'/i/'+id+'/'+r.id}))});
