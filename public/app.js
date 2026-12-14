@@ -72,3 +72,19 @@ document.querySelectorAll('.theme').forEach(card=>{
   openThemeGallery(radio.value);
  });
 });
+
+const eventTypeSelect=document.getElementById('eventType');
+const eventConfig={
+wedding:{themes:['jawa-klasik','jawa-wayang','jawa-gebyok','batik-parang','jawa-keraton','jawa-jogja','sunda','bali','islami','minimal'],person:'Nama pasangan',placeholder:'Contoh: Andi & Sinta',photo:'Foto sampul pengantin',story:'Cerita pasangan'},
+khitan:{themes:['islami','jawa-klasik','jawa-keraton','minimal','jawa-jogja'],person:'Nama anak yang dikhitan',placeholder:'Contoh: Muhammad Rizky',photo:'Foto anak',story:'Pesan keluarga'},
+birthday:{themes:['minimal','bali','sunda','jawa-klasik'],person:'Nama yang berulang tahun',placeholder:'Contoh: Aisyah',photo:'Foto yang berulang tahun',story:'Cerita singkat'},
+aqiqah:{themes:['islami','jawa-klasik','minimal','jawa-gebyok'],person:'Nama bayi',placeholder:'Contoh: Ahmad Fathan',photo:'Foto bayi',story:'Pesan keluarga'},
+graduation:{themes:['minimal','jawa-keraton','jawa-klasik','batik-parang'],person:'Nama wisudawan',placeholder:'Contoh: Putri Amelia',photo:'Foto wisudawan',story:'Cerita perjalanan'},
+thanksgiving:{themes:['islami','jawa-klasik','jawa-gebyok','batik-parang','minimal'],person:'Nama keluarga / tuan rumah',placeholder:'Contoh: Keluarga Bapak Ahmad',photo:'Foto acara (opsional)',story:'Pesan keluarga'},
+reunion:{themes:['minimal','batik-parang','jawa-klasik','sunda'],person:'Nama angkatan / komunitas',placeholder:'Contoh: Alumni SMP 1 Angkatan 2005',photo:'Foto angkatan (opsional)',story:'Cerita kebersamaan'},
+pengajian:{themes:['islami','jawa-klasik','minimal','jawa-gebyok'],person:'Nama acara pengajian',placeholder:'Contoh: Pengajian Akbar Desa',photo:'Foto acara (opsional)',story:'Keterangan acara'},
+housewarming:{themes:['jawa-klasik','jawa-gebyok','islami','minimal'],person:'Nama keluarga / pemilik rumah',placeholder:'Contoh: Keluarga Bapak Budi',photo:'Foto rumah (opsional)',story:'Pesan keluarga'},
+other:{themes:['minimal','islami','jawa-klasik','batik-parang','sunda','bali'],person:'Nama acara',placeholder:'Contoh: Perayaan Keluarga',photo:'Foto acara (opsional)',story:'Keterangan acara'}
+};
+function applyEventType(){const c=eventConfig[eventTypeSelect.value]||eventConfig.wedding;const label=document.getElementById('eventNameLabel');label.childNodes[0].textContent=c.person;form.elements.couple.placeholder=c.placeholder;document.getElementById('coverPhotoLabel').childNodes[0].textContent=c.photo;document.getElementById('storyLabel').childNodes[0].textContent=c.story;document.querySelectorAll('.theme').forEach(card=>{card.hidden=!c.themes.includes(card.querySelector('input[name="theme"]').value)});const current=document.querySelector('input[name="theme"]:checked');if(!current||!c.themes.includes(current.value)){const first=document.querySelector('.theme:not([hidden]) input[name="theme"]');if(first){first.checked=true;designInput.value='1';}}}
+eventTypeSelect.addEventListener('change',applyEventType);applyEventType();
