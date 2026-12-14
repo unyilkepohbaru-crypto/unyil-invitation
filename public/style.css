@@ -29,3 +29,13 @@
 .theme-art[data-theme="minimal"]{background:linear-gradient(135deg,#d8d0c1,#8a9b8c 50%,#3d544b)}
 .theme-modal h3{color:var(--green);margin:16px 0 6px}.theme-modal p{font-size:13px;color:#68766e}
 @media(max-width:600px){.theme-art{height:340px}}
+
+.theme-gallery-modal{width:min(100%,620px)}.theme-design-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.theme-design-card{border:1px solid #e1d7c5;background:#fffaf0;border-radius:12px;padding:9px;text-align:left;color:#244238;cursor:pointer}
+.theme-design-card b{display:block;padding:9px 3px 3px;font-size:13px}.theme-design-art{display:block;width:100%;height:170px;min-height:170px!important;border:4px double #e2c98e;border-radius:8px;position:relative}
+.theme-art{position:relative;overflow:hidden}.theme-art:before{content:"UNYIL INVITATION";font:12px Georgia,serif;letter-spacing:2px;margin:0;position:relative;z-index:1}.theme-art:after{content:"The Wedding";font:italic 26px Georgia,serif;margin:0;position:relative;z-index:1}
+.theme-art[data-design="2"],.theme-design-art.theme-art-2{filter:saturate(1.2) brightness(.92);border:8px double #e5c77f}
+.theme-art[data-design="3"],.theme-design-art.theme-art-3{background-image:repeating-linear-gradient(45deg,#c5a15a22 0 5px,transparent 5px 12px),linear-gradient(145deg,#5b392c,#c5a15a)!important}
+.theme-art[data-design="4"],.theme-design-art.theme-art-4{background-image:radial-gradient(ellipse at 50% 15%,#fff4d7 0 8%,transparent 9%),linear-gradient(145deg,#7b3540,#d7b47a)!important}
+.theme-selected-preview{margin-top:14px}.theme-selected-preview .theme-art{height:390px;max-height:52vh}
+@media(max-width:420px){.theme-design-grid{grid-template-columns:1fr 1fr}.theme-design-art{height:135px;min-height:135px!important}}
