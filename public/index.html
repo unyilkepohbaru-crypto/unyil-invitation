@@ -15,6 +15,8 @@
 <label class="theme"><input type="radio" name="theme" value="islami"><span>Islami</span></label>
 <label class="theme"><input type="radio" name="theme" value="minimal"><span>Minimal Modern</span></label>
 </div>
+<p class="hint">Ketuk gambar tema untuk melihat pratinjau besar sebelum memilih.</p>
+<div id="themeOverlay" class="theme-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="themePreviewTitle"><div class="theme-modal"><button type="button" id="closeThemePreview" class="theme-close" aria-label="Tutup">×</button><div id="themePreviewArt" class="theme-art"></div><h3 id="themePreviewTitle">Pratinjau Tema</h3><p id="themePreviewDescription">Lihat desain undangan sebelum memilih.</p><button type="button" id="chooseTheme" class="primary">PILIH TEMA INI</button></div></div>
 <h2>2. Data acara</h2>
 <div class="grid"><label>Nama pasangan / acara<input name="couple" required placeholder="Contoh: Andi & Sinta"></label><label>Tanggal<input name="date" type="date" required></label><label>Waktu<input name="time" placeholder="Contoh: 09.00 WIB - selesai"></label><label>Nama tempat<input name="venue" required placeholder="Gedung / rumah"></label></div>
 <label>Alamat lengkap<textarea name="address" rows="2" placeholder="Alamat acara"></textarea></label>
