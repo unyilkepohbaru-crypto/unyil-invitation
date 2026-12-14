@@ -44,3 +44,14 @@ document.getElementById('chooseTheme')?.addEventListener('click',()=>{
  if(radio)radio.checked=true;designInput.value=activeDesign;themeOverlay.classList.add('hidden');
 });
 themeOverlay?.addEventListener('click',e=>{if(e.target===themeOverlay)themeOverlay.classList.add('hidden')});
+
+
+// Buka galeri saat kartu tema disentuh, termasuk tema pertama yang sudah terpilih.
+document.querySelectorAll('.theme').forEach(card=>{
+ card.addEventListener('click',()=>{
+  const radio=card.querySelector('input[name="theme"]');
+  if(!radio)return;
+  radio.checked=true;
+  openThemeGallery(radio.value);
+ });
+});
