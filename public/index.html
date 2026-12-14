@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173d32"><title>UNYIL INVITATION</title><link rel="stylesheet" href="/style.css"></head>
+<body><header class="top"><div class="brand">UNYIL <b>INVITATION</b></div><span>Pembuat Undangan Digital</span></header>
+<main class="wrap"><section class="hero"><p class="eyebrow">UNDANGAN DIGITAL & CETAK</p><h1>Buat undangan istimewa dengan mudah.</h1><p>Isi data acara, pilih tema, masukkan banyak nama tamu, lalu buat tautan undangan unik untuk setiap tamu.</p></section>
+<form id="maker" class="panel">
+<h2>1. Pilih tema</h2><div class="themes">
+<label class="theme"><input type="radio" name="theme" value="jawa-klasik" checked><span>Jawa Klasik</span></label>
+<label class="theme"><input type="radio" name="theme" value="jawa-wayang"><span>Jawa Wayang</span></label>
+<label class="theme"><input type="radio" name="theme" value="jawa-gebyok"><span>Jawa Gebyok</span></label>
+<label class="theme"><input type="radio" name="theme" value="batik-parang"><span>Batik Parang</span></label>
+<label class="theme"><input type="radio" name="theme" value="jawa-keraton"><span>Jawa Keraton</span></label>
+<label class="theme"><input type="radio" name="theme" value="jawa-jogja"><span>Jawa Jogja</span></label>
+<label class="theme"><input type="radio" name="theme" value="sunda"><span>Sunda</span></label>
+<label class="theme"><input type="radio" name="theme" value="bali"><span>Bali</span></label>
+<label class="theme"><input type="radio" name="theme" value="islami"><span>Islami</span></label>
+<label class="theme"><input type="radio" name="theme" value="minimal"><span>Minimal Modern</span></label>
+</div>
+<h2>2. Data acara</h2>
+<div class="grid"><label>Nama pasangan / acara<input name="couple" required placeholder="Contoh: Andi & Sinta"></label><label>Tanggal<input name="date" type="date" required></label><label>Waktu<input name="time" placeholder="Contoh: 09.00 WIB - selesai"></label><label>Nama tempat<input name="venue" required placeholder="Gedung / rumah"></label></div>
+<label>Alamat lengkap<textarea name="address" rows="2" placeholder="Alamat acara"></textarea></label>
+<label>Link Google Maps<input name="maps" placeholder="https://maps.google.com/..."></label>
+<label>URL foto sampul<input name="photo" placeholder="https://... (opsional)"></label>
+<label>Cerita / pesan undangan<textarea name="story" rows="3" placeholder="Dengan penuh rasa syukur, kami mengundang..."></textarea></label>
+<h2>3. Informasi hadiah (opsional)</h2>
+<div class="grid"><label>Nama bank<input name="bankName" placeholder="Contoh: BCA"></label><label>Nama pemilik rekening<input name="accountName" placeholder="Nama pemilik rekening"></label><label>Nomor rekening<input name="accountNumber" placeholder="Nomor rekening"></label><label>URL gambar QRIS<input name="qris" placeholder="https://..."></label></div>
+<h2>4. Nama tamu</h2><p class="hint">Masukkan satu nama per baris. Setiap nama akan mendapat tautan dan QR undangan sendiri.</p>
+<label>Daftar nama tamu<textarea name="recipients" rows="7" required placeholder="Bapak Ahmad&#10;Ibu Siti&#10;Keluarga Budi"></textarea></label>
+<button class="primary" type="submit">BUAT TAUTAN UNDANGAN</button><p id="status" class="status"></p>
+</form><section id="results" class="panel hidden"><h2>Undangan berhasil dibuat</h2><p id="count"></p><div id="links"></div><button id="copyAll" class="secondary" type="button">Salin semua tautan</button></section>
+<footer>UNYIL PRINTING · UNYIL INVITATION</footer></main><script src="/app.js"></script></body></html>
