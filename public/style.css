@@ -75,3 +75,11 @@
 .preview-spread .sample-page small{font-size:11px}
 .preview-spread .sample-page em{font-size:9px}
 @media(max-width:420px){.theme-design-card .theme-design-art{padding:5px}.sample-page{min-height:118px}.preview-spread{gap:6px}.preview-spread .sample-page{min-height:220px;padding:10px 5px}.preview-spread .sample-page strong{font-size:19px}.preview-spread .sample-page small{font-size:9px}}
+
+/* Gambar pratinjau desain undangan: sampul dan isi ditampilkan sebagai halaman utuh. */
+.theme-design-art{display:grid!important;grid-template-columns:1fr 1fr;gap:7px;padding:8px!important;height:auto!important;min-height:0!important;background:#eee5d4!important;border:1px solid #d8c7a5!important}
+.design-image{display:block;width:100%;height:185px;object-fit:cover;border-radius:5px;box-shadow:0 3px 9px #0002}
+.design-image-large{display:block;width:100%;height:300px;object-fit:contain;background:#eee5d4;border-radius:5px}
+.preview-spread .sample-page{padding:8px;background:#eee5d4;min-height:0}
+.preview-spread .sample-page em{color:#74552b}
+@media(max-width:420px){.design-image{height:145px}.design-image-large{height:220px}}
