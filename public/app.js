@@ -17,26 +17,30 @@ const designInput=document.getElementById('themeDesign');
 const themeNames={'jawa-klasik':'Jawa Klasik','jawa-wayang':'Jawa Wayang','jawa-gebyok':'Jawa Gebyok','batik-parang':'Batik Parang','jawa-keraton':'Jawa Keraton','jawa-jogja':'Jawa Jogja','sunda':'Sunda','bali':'Bali','islami':'Islami','minimal':'Minimal Modern'};
 const designNames=['Elegan','Mewah','Tradisional','Romantis'];
 let activeTheme='jawa-klasik',activeDesign='1';
+const eventTitles={wedding:'THE WEDDING OF',khitan:'WALIMATUL KHITAN',birthday:'HAPPY BIRTHDAY',aqiqah:'TASYAKURAN AQIQAH',graduation:'SELAMAT WISUDA',thanksgiving:'UNDANGAN TASYAKURAN',reunion:'TEMU KANGEN / REUNI',pengajian:'UNDANGAN PENGAJIAN',housewarming:'SYUKURAN RUMAH',other:'UNDANGAN ACARA'};
+const eventTypeNow=()=>document.getElementById('eventType')?.value||'wedding';
+const eventTitle=()=>eventTitles[eventTypeNow()]||'UNDANGAN ACARA';
+function pageArtwork(theme,design,inside){
+ const palettes={'jawa-klasik':['#174536','#d8b76c','#f8f0dc'],'jawa-wayang':['#35251d','#d5a34e','#f5e4bd'],'jawa-gebyok':['#68412d','#d6b477','#f8ecd2'],'batik-parang':['#632b36','#d7ad65','#f8e8d4'],'jawa-keraton':['#203b32','#c6a15b','#f8efd9'],'jawa-jogja':['#1c5548','#d8bd7c','#f7edda'],'sunda':['#80523e','#e6c99b','#f8f0df'],'bali':['#8c342d','#e4b65f','#f8ead2'],'islami':['#17483d','#d6bd77','#fff8e8'],'minimal':['#65796b','#d8cbb4','#fffaf1']};
+ const p=palettes[theme]||palettes.minimal, bg=inside?p[2]:p[0], fg=inside?p[0]:p[2], accent=p[1];
+ const title=eventTitle().replace(/&/g,'&amp;');
+ const name=eventTypeNow()==='wedding'?'Ayu &amp; Bima':eventTypeNow()==='khitan'?'Muhammad Rizky':eventTypeNow()==='birthday'?'Aisyah':eventTypeNow()==='aqiqah'?'Ahmad Fathan':'Nama Acara';
+ const decoration=design==='3'?'<path d="M12 80 L150 20 L288 80 M12 420 L150 480 L288 420" stroke="'+accent+'" stroke-width="5" fill="none"/>':design==='4'?'<g fill="none" stroke="'+accent+'" stroke-width="3"><circle cx="150" cy="78" r="42"/><circle cx="150" cy="78" r="32"/><path d="M150 18 Q210 78 150 138 Q90 78 150 18"/></g>':'<path d="M35 105 Q35 25 150 25 Q265 25 265 105 L265 390 Q265 455 150 455 Q35 455 35 390 Z" fill="none" stroke="'+accent+'" stroke-width="'+(design==='2'?10:4)+'"/>';
+ const content=inside?'<text x="150" y="145" font-size="12" letter-spacing="2">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</text><text x="150" y="205" font-size="14">Dengan hormat kami mengundang</text><text x="150" y="245" font-size="24" font-weight="bold">'+name+'</text><path d="M65 275 H235" stroke="'+accent+'" stroke-width="2"/><text x="150" y="315" font-size="13">Hari / Tanggal</text><text x="150" y="342" font-size="13">Waktu dan tempat acara</text><text x="150" y="390" font-size="11">Merupakan kebahagiaan bagi kami</text>':'<text x="150" y="170" font-size="13" letter-spacing="2">'+title+'</text><text x="150" y="245" font-size="29" font-family="Georgia" font-weight="bold">'+name+'</text><path d="M85 280 H215" stroke="'+accent+'" stroke-width="2"/><text x="150" y="320" font-size="13">MINGGU, 20 JUNI 2027</text><text x="150" y="365" font-size="11">Kepada Yth. Bapak / Ibu</text><text x="150" y="390" font-size="11">Nama Tamu</text>';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500"><rect width="300" height="500" rx="12" fill="'+bg+'"/><rect x="8" y="8" width="284" height="484" rx="9" fill="none" stroke="'+accent+'" stroke-width="2"/>'+decoration+'<g fill="'+fg+'" text-anchor="middle" font-family="Georgia,serif">'+content+'</g><text x="150" y="465" fill="'+accent+'" text-anchor="middle" font-size="10" letter-spacing="2">✦ UNYIL INVITATION ✦</text></svg>';
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
 function openThemeGallery(theme){
  activeTheme=theme;selectedPreview.classList.add('hidden');designGrid.classList.remove('hidden');
  themeTitle.textContent='Desain '+(themeNames[theme]||theme);
- themeDescription.textContent='Pilih salah satu dari 4 desain '+(themeNames[theme]||theme)+'. Ketuk gambar untuk melihat pratinjau besar.';
+ themeDescription.textContent='Lihat gambar sampul depan dan isi undangan untuk setiap desain.';
  designGrid.innerHTML='';
  for(let n=1;n<=4;n++){
   const card=document.createElement('button');card.type='button';card.className='theme-design-card';
-  const art=document.createElement('span');art.className='theme-design-art theme-art theme-art-'+n;art.dataset.theme=theme;art.dataset.design=String(n);
-  const samples=document.createElement('span');samples.className='theme-samples';
-  const cover=document.createElement('span');cover.className='sample-page sample-cover';
-  const coverTop=document.createElement('i');coverTop.textContent='THE WEDDING OF';
-  const coverNames=document.createElement('strong');coverNames.textContent='Ayu & Bima';
-  const coverDate=document.createElement('small');coverDate.textContent='MINGGU, 20 JUNI 2027';
-  cover.append(coverTop,coverNames,coverDate);
-  const inside=document.createElement('span');inside.className='sample-page sample-inside';
-  const insideTop=document.createElement('i');insideTop.textContent='بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم';
-  const insideNames=document.createElement('strong');insideNames.textContent='Ayu & Bima';
-  const insideText=document.createElement('small');insideText.textContent='Dengan memohon rahmat dan restu, kami mengundang Anda.';
-  inside.append(insideTop,insideNames,insideText);
-  samples.append(cover,inside);art.append(samples);
+  const art=document.createElement('span');art.className='theme-design-art';
+  const cover=document.createElement('img');cover.className='design-image';cover.alt='Contoh sampul depan';cover.src=pageArtwork(theme,String(n),false);
+  const inside=document.createElement('img');inside.className='design-image';inside.alt='Contoh isi undangan';inside.src=pageArtwork(theme,String(n),true);
+  art.append(cover,inside);
   const labels=document.createElement('span');labels.className='sample-labels';
   const l1=document.createElement('small');l1.textContent='SAMPUL DEPAN';
   const l2=document.createElement('small');l2.textContent='ISI UNDANGAN';
@@ -49,9 +53,9 @@ function openThemeGallery(theme){
 function previewDesign(n){
  activeDesign=String(n);designGrid.classList.add('hidden');selectedPreview.classList.remove('hidden');
  themeArt.dataset.theme=activeTheme;themeArt.dataset.design=activeDesign;
- themeArt.innerHTML='<div class="preview-spread"><div class="sample-page sample-cover"><i>THE WEDDING OF</i><strong>Ayu &amp; Bima</strong><small>MINGGU, 20 JUNI 2027</small><em>SAMPUL DEPAN</em></div><div class="sample-page sample-inside"><i>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</i><strong>Ayu &amp; Bima</strong><small>Dengan memohon rahmat dan restu, kami mengundang Anda.</small><em>ISI UNDANGAN</em></div></div>';
+ themeArt.innerHTML='<div class="preview-spread"><div class="sample-page"><img class="design-image-large" alt="Sampul depan" src="'+pageArtwork(activeTheme,activeDesign,false)+'"><em>SAMPUL DEPAN</em></div><div class="sample-page"><img class="design-image-large" alt="Isi undangan" src="'+pageArtwork(activeTheme,activeDesign,true)+'"><em>ISI UNDANGAN</em></div></div>';
  themeTitle.textContent='Pratinjau desain';
- themeDescription.textContent='Pastikan desain ini sesuai sebelum digunakan.';
+ themeDescription.textContent='Ini contoh tampilan sampul dan bagian dalam undangan.';
  selectedDesignName.textContent=(themeNames[activeTheme]||activeTheme)+' — '+designNames[n-1];
 }
 document.querySelectorAll('input[name="theme"]').forEach(input=>input.addEventListener('change',()=>openThemeGallery(input.value)));
