@@ -1,0 +1,12 @@
+{
+  "appId": "com.unyil.invitation",
+  "appName": "UNYIL INVITATION",
+  "webDir": "public",
+  "server": {
+    "url": "https://www.unyilprinting.com",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
