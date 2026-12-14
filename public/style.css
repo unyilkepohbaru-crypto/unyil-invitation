@@ -1,1 +1,31 @@
 :root{--green:#173d32;--gold:#c5a15a;--cream:#f7f3e9}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#24352e;font-family:Arial,sans-serif}.top{background:var(--green);color:white;padding:18px max(20px,calc((100% - 920px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:20px;letter-spacing:2px}.brand b{color:#e5c77f}.top span{font-size:12px}.wrap{max-width:920px;margin:auto;padding:24px 16px}.hero{padding:30px 4px}.eyebrow{color:#98773d;font-weight:bold;letter-spacing:2px;font-size:12px}.hero h1{font-family:Georgia,serif;font-size:clamp(32px,6vw,52px);color:var(--green);margin:8px 0}.hero p{line-height:1.7;max-width:650px}.panel{background:white;border:1px solid #e8e0d0;border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 8px 28px #263a2c0d}.panel h2{font-size:18px;color:var(--green);margin:20px 0 14px}.panel h2:first-child{margin-top:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel label{display:block;font-size:13px;font-weight:bold;margin:12px 0}.panel input:not([type=radio]),.panel textarea{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #d9d6cd;border-radius:9px;font:inherit;font-weight:normal;background:#fff}.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}.theme{margin:0!important}.theme input{position:absolute;opacity:0}.theme span{display:block;padding:13px 10px;border:1px solid #d9d6cd;border-radius:10px;text-align:center;font-size:12px}.theme input:checked+span{border:2px solid var(--gold);background:#fbf6e9;color:var(--green)}.hint{font-size:13px;color:#68766e}.primary,.secondary{border:0;border-radius:10px;padding:15px 20px;font-weight:bold;cursor:pointer}.primary{background:var(--green);color:white;width:100%;margin-top:15px}.secondary{background:#eee8d9;color:var(--green);margin-top:14px}.status{font-size:13px;color:var(--green)}.hidden{display:none}#links a{display:block;overflow-wrap:anywhere;padding:10px;background:#f7f6f1;border-radius:8px;margin:8px 0;color:#235b48}footer{text-align:center;color:#788078;font-size:12px;padding:24px}@media(max-width:600px){.top{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.panel{padding:17px}}
+/* Pratinjau tema dalam overlay */
+.theme{cursor:pointer}.theme span{position:relative;min-height:116px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:82px 9px 12px;background:#f8f4e9}
+.theme span:before{content:"";position:absolute;inset:0 0 38px;background:linear-gradient(135deg,#214c3d,#b99a5b);opacity:.95}
+.theme:nth-child(2) span:before{background:radial-gradient(circle at 50% 35%,#e7c879 0 9%,transparent 10%),linear-gradient(135deg,#382b25,#9b7145)}
+.theme:nth-child(3) span:before{background:repeating-linear-gradient(90deg,#70472f 0 8px,#b88b5a 8px 13px,#e2c99b 13px 17px)}
+.theme:nth-child(4) span:before{background:repeating-linear-gradient(135deg,#5b2630 0 9px,#d4aa68 9px 13px,#8c493f 13px 22px)}
+.theme:nth-child(5) span:before{background:linear-gradient(135deg,#202d27,#c5a15a 48%,#314b3d)}
+.theme:nth-child(6) span:before{background:linear-gradient(135deg,#194d42,#d8bd7c 50%,#76523a)}
+.theme:nth-child(7) span:before{background:linear-gradient(135deg,#9b5941,#f0d6aa 50%,#476c58)}
+.theme:nth-child(8) span:before{background:linear-gradient(135deg,#9b3d35,#e7bd75 50%,#245b50)}
+.theme:nth-child(9) span:before{background:radial-gradient(circle at 50% 30%,#fff0c8 0 15%,transparent 16%),linear-gradient(135deg,#174a3d,#d1b16a)}
+.theme:nth-child(10) span:before{background:linear-gradient(135deg,#d8d0c1,#8a9b8c 50%,#3d544b)}
+.theme span:after{content:"✦  UNYIL INVITATION  ✦";position:absolute;top:34px;left:0;right:0;color:#fff7df;text-align:center;font: bold 10px Georgia,serif;letter-spacing:1px;text-shadow:0 1px 3px #000}
+.theme input:checked+span{outline:2px solid var(--gold);outline-offset:1px}
+.theme-overlay{position:fixed;z-index:9999;inset:0;background:#101a16d9;display:flex;align-items:center;justify-content:center;padding:18px}
+.theme-overlay.hidden{display:none}.theme-modal{position:relative;width:min(100%,440px);max-height:92vh;overflow:auto;background:#fffdf7;border-radius:20px;padding:20px;text-align:center;box-shadow:0 20px 70px #0008}
+.theme-close{position:absolute;right:12px;top:10px;border:0;border-radius:50%;width:38px;height:38px;background:#fff;color:#24352e;font-size:27px;z-index:2}
+.theme-art{height:390px;max-height:55vh;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff5dc;text-shadow:0 2px 5px #0008;background:linear-gradient(145deg,#214c3d,#b99a5b);border:7px solid #e2c98e;box-shadow:inset 0 0 0 3px #fff7dc}
+.theme-art:before{content:"✦  UNYIL INVITATION  ✦";font:14px Georgia,serif;letter-spacing:2px;margin-bottom:34px}.theme-art:after{content:"The Wedding";font:italic 34px Georgia,serif;margin-top:16px}
+.theme-art[data-theme="jawa-wayang"]{background:radial-gradient(circle at center,#d8b66d,#382b25 70%)}
+.theme-art[data-theme="jawa-gebyok"]{background:repeating-linear-gradient(90deg,#70472f 0 16px,#c39b65 16px 22px,#e2c99b 22px 26px)}
+.theme-art[data-theme="batik-parang"]{background:repeating-linear-gradient(135deg,#5b2630 0 12px,#d4aa68 12px 17px,#8c493f 17px 28px)}
+.theme-art[data-theme="jawa-keraton"]{background:linear-gradient(135deg,#202d27,#c5a15a 48%,#314b3d)}
+.theme-art[data-theme="jawa-jogja"]{background:linear-gradient(135deg,#194d42,#d8bd7c 50%,#76523a)}
+.theme-art[data-theme="sunda"]{background:linear-gradient(135deg,#9b5941,#f0d6aa 50%,#476c58)}
+.theme-art[data-theme="bali"]{background:linear-gradient(135deg,#9b3d35,#e7bd75 50%,#245b50)}
+.theme-art[data-theme="islami"]{background:radial-gradient(circle at 50% 30%,#fff0c8 0 18%,transparent 19%),linear-gradient(135deg,#174a3d,#d1b16a)}
+.theme-art[data-theme="minimal"]{background:linear-gradient(135deg,#d8d0c1,#8a9b8c 50%,#3d544b)}
+.theme-modal h3{color:var(--green);margin:16px 0 6px}.theme-modal p{font-size:13px;color:#68766e}
+@media(max-width:600px){.theme-art{height:340px}}
