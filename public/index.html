@@ -20,10 +20,10 @@
 <label>Alamat lengkap<textarea name="address" rows="2" placeholder="Alamat acara"></textarea></label>
 <label>Link Google Maps<input name="maps" placeholder="https://maps.google.com/..."></label>
 <label>URL foto sampul<input name="photo" placeholder="https://... (opsional)"></label>
-<label>Cerita / pesan undangan<textarea name="story" rows="3" placeholder="Dengan penuh rasa syukur, kami mengundang..."></textarea></label>
-<h2>3. Informasi hadiah (opsional)</h2>
+<h2>3. Cerita & pesan undangan</h2><p class="hint">Tulisan contoh akan terisi otomatis. Silakan ubah sesuai cerita dan keinginan Anda.</p><label>Cerita pasangan<textarea id="storyText" name="story" rows="5">Berawal dari sebuah pertemuan sederhana, kami belajar saling mengenal, memahami, dan menguatkan. Dengan doa serta restu keluarga, kini kami melangkah bersama untuk membangun rumah tangga.</textarea></label><label>Pesan undangan<textarea id="messageText" name="message" rows="5">Dengan penuh rasa syukur dan kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada hari istimewa kami. Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir.</textarea></label>
+<h2>4. Informasi hadiah (opsional)</h2>
 <div class="grid"><label>Nama bank<input name="bankName" placeholder="Contoh: BCA"></label><label>Nama pemilik rekening<input name="accountName" placeholder="Nama pemilik rekening"></label><label>Nomor rekening<input name="accountNumber" placeholder="Nomor rekening"></label><label>URL gambar QRIS<input name="qris" placeholder="https://..."></label></div>
-<h2>4. Nama tamu</h2><p class="hint">Masukkan satu nama per baris. Setiap nama akan mendapat tautan dan QR undangan sendiri.</p>
+<h2>5. Nama tamu</h2><p class="hint">Masukkan satu nama per baris. Setiap nama akan mendapat tautan dan QR undangan sendiri.</p>
 <label>Daftar nama tamu<textarea name="recipients" rows="7" required placeholder="Bapak Ahmad&#10;Ibu Siti&#10;Keluarga Budi"></textarea></label>
 <button class="primary" type="submit">BUAT TAUTAN UNDANGAN</button><p id="status" class="status"></p>
 </form><section id="results" class="panel hidden"><h2>Undangan berhasil dibuat</h2><p id="count"></p><div id="links"></div><button id="copyAll" class="secondary" type="button">Salin semua tautan</button></section>
