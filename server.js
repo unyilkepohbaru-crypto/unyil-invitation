@@ -17,7 +17,7 @@ app.post('/api/invitations', (req,res)=>{
   const b=req.body||{};
   const required=['couple','date','venue'];
   if(required.some(k=>!String(b[k]||'').trim())) return res.status(400).json({error:'Nama pasangan, tanggal, dan lokasi wajib diisi.'});
-  const names=[...new Set(String(b.recipients||'').split(/\\r?\\n|,/).map(x=>x.trim()).filter(Boolean))];
+  const names=[...new Set(String(b.recipients||'').split(/\r?\n|,/).map(x=>x.trim()).filter(Boolean))];
   if(!names.length) return res.status(400).json({error:'Masukkan minimal satu nama tamu.'});
   if(names.length>1000) return res.status(400).json({error:'Maksimal 1000 nama tamu per undangan.'});
   const id=nanoid(10), db=readDB();
