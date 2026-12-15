@@ -36,5 +36,7 @@ app.get('/api/invitations/:id/:guest', async (req,res)=>{
   const qr=await QRCode.toDataURL(url,{width:320,margin:1});
   res.json({...inv,guest,qr});
 });
+app.get('/api/invitations/:id/:guest/rsvp',(req,res)=>{const db=readDB(),inv=db[req.params.id];if(!inv)return res.status(404).json({error:'Undangan tidak ditemukan.'});const guest=(inv.recipients||[]).find(x=>x.id===req.params.guest);if(!guest)return res.status(404).json({error:'Tamu tidak ditemukan.'});res.json({entries:inv.rsvps||[]});});
+app.post('/api/invitations/:id/:guest/rsvp',(req,res)=>{const db=readDB(),inv=db[req.params.id];if(!inv)return res.status(404).json({error:'Undangan tidak ditemukan.'});const guest=(inv.recipients||[]).find(x=>x.id===req.params.guest);if(!guest)return res.status(404).json({error:'Tamu tidak ditemukan.'});const attendance=String(req.body?.attendance||'');if(!['Hadir','Tidak hadir'].includes(attendance))return res.status(400).json({error:'Pilih konfirmasi kehadiran.'});inv.rsvps=inv.rsvps||[];const entry={guestId:guest.id,name:guest.name,attendance,wish:String(req.body?.wish||'').slice(0,500),createdAt:new Date().toISOString()};const old=inv.rsvps.findIndex(x=>x.guestId===guest.id);if(old>=0)inv.rsvps[old]=entry;else inv.rsvps.push(entry);writeDB(db);res.json({ok:true});});
 app.get('/i/:id/:guest',(req,res)=>res.sendFile(path.join(__dirname,'public','invitation.html')));
 app.listen(PORT,()=>console.log('UNYIL INVITATION berjalan di port '+PORT));
