@@ -24,13 +24,32 @@ const eventTitles={wedding:'THE WEDDING OF',khitan:'WALIMATUL KHITAN',birthday:'
 const eventTypeNow=()=>document.getElementById('eventType')?.value||'wedding';
 const eventTitle=()=>eventTitles[eventTypeNow()]||'UNDANGAN ACARA';
 function pageArtwork(theme,design,inside){
- const palettes={'jawa-klasik':['#174536','#d8b76c','#f8f0dc'],'jawa-wayang':['#35251d','#d5a34e','#f5e4bd'],'jawa-gebyok':['#68412d','#d6b477','#f8ecd2'],'batik-parang':['#632b36','#d7ad65','#f8e8d4'],'jawa-keraton':['#203b32','#c6a15b','#f8efd9'],'jawa-jogja':['#1c5548','#d8bd7c','#f7edda'],'sunda':['#80523e','#e6c99b','#f8f0df'],'bali':['#8c342d','#e4b65f','#f8ead2'],'islami':['#17483d','#d6bd77','#fff8e8'],'minimal':['#65796b','#d8cbb4','#fffaf1']};
- const p=palettes[theme]||palettes.minimal, bg=inside?p[2]:p[0], fg=inside?p[0]:p[2], accent=p[1];
+ const palettes={
+ 'jawa-klasik':['#174536','#d8b76c','#f8f0dc','#e9d8ad'],
+ 'jawa-wayang':['#35251d','#d5a34e','#f5e4bd','#9b4b31'],
+ 'jawa-gebyok':['#68412d','#d6b477','#f8ecd2','#b36b3d'],
+ 'batik-parang':['#632b36','#d7ad65','#f8e8d4','#a94f55'],
+ 'jawa-keraton':['#203b32','#c6a15b','#f8efd9','#a47b42'],
+ 'jawa-jogja':['#1c5548','#d8bd7c','#f7edda','#b56f45'],
+ 'sunda':['#80523e','#e6c99b','#f8f0df','#78916b'],
+ 'bali':['#8c342d','#e4b65f','#f8ead2','#d16a3c'],
+ 'islami':['#17483d','#d6bd77','#fff8e8','#70a28a'],
+ 'minimal':['#65796b','#d8cbb4','#fffaf1','#b9a48d']
+ };
+ const p=palettes[theme]||palettes.minimal,bg=inside?p[2]:p[0],fg=inside?p[0]:p[2],gold=p[1],accent=p[3];
  const title=eventTitle().replace(/&/g,'&amp;');
  const name=eventTypeNow()==='wedding'?'Ayu &amp; Bima':eventTypeNow()==='khitan'?'Muhammad Rizky':eventTypeNow()==='birthday'?'Aisyah':eventTypeNow()==='aqiqah'?'Ahmad Fathan':'Nama Acara';
- const decoration=design==='3'?'<path d="M12 80 L150 20 L288 80 M12 420 L150 480 L288 420" stroke="'+accent+'" stroke-width="5" fill="none"/>':design==='4'?'<g fill="none" stroke="'+accent+'" stroke-width="3"><circle cx="150" cy="78" r="42"/><circle cx="150" cy="78" r="32"/><path d="M150 18 Q210 78 150 138 Q90 78 150 18"/></g>':'<path d="M35 105 Q35 25 150 25 Q265 25 265 105 L265 390 Q265 455 150 455 Q35 455 35 390 Z" fill="none" stroke="'+accent+'" stroke-width="'+(design==='2'?10:4)+'"/>';
- const content=inside?'<text x="150" y="145" font-size="12" letter-spacing="2">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</text><text x="150" y="205" font-size="14">Dengan hormat kami mengundang</text><text x="150" y="245" font-size="24" font-weight="bold">'+name+'</text><path d="M65 275 H235" stroke="'+accent+'" stroke-width="2"/><text x="150" y="315" font-size="13">Hari / Tanggal</text><text x="150" y="342" font-size="13">Waktu dan tempat acara</text><text x="150" y="390" font-size="11">Merupakan kebahagiaan bagi kami</text>':'<text x="150" y="170" font-size="13" letter-spacing="2">'+title+'</text><text x="150" y="245" font-size="29" font-family="Georgia" font-weight="bold">'+name+'</text><path d="M85 280 H215" stroke="'+accent+'" stroke-width="2"/><text x="150" y="320" font-size="13">MINGGU, 20 JUNI 2027</text><text x="150" y="365" font-size="11">Kepada Yth. Bapak / Ibu</text><text x="150" y="390" font-size="11">Nama Tamu</text>';
- const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500"><rect width="300" height="500" rx="12" fill="'+bg+'"/><rect x="8" y="8" width="284" height="484" rx="9" fill="none" stroke="'+accent+'" stroke-width="2"/>'+decoration+'<g fill="'+fg+'" text-anchor="middle" font-family="Georgia,serif">'+content+'</g><text x="150" y="465" fill="'+accent+'" text-anchor="middle" font-size="10" letter-spacing="2">✦ UNYIL INVITATION ✦</text></svg>';
+ const pattern=theme==='batik-parang'
+  ?'<pattern id="pat" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 17 L17 0 L34 17 L17 34Z" fill="none" stroke="'+gold+'" stroke-width="2" opacity=".6"/></pattern>'
+  :'<pattern id="pat" width="42" height="42" patternUnits="userSpaceOnUse"><circle cx="21" cy="21" r="12" fill="none" stroke="'+gold+'" stroke-width="1.5" opacity=".38"/><path d="M21 0V42M0 21H42" stroke="'+gold+'" opacity=".22"/></pattern>';
+ const floral='<g fill="none" stroke="'+gold+'" stroke-width="2" opacity=".9"><path d="M18 120 Q65 85 92 125 Q62 160 18 120M282 120 Q235 85 208 125 Q238 160 282 120M18 380 Q65 340 92 380 Q62 420 18 380M282 380 Q235 340 208 380 Q238 420 282 380"/><circle cx="55" cy="120" r="7" fill="'+gold+'"/><circle cx="245" cy="120" r="7" fill="'+gold+'"/></g>';
+ const arch='<path d="M28 470V160 Q28 28 150 28 Q272 28 272 160V470" fill="none" stroke="'+gold+'" stroke-width="'+(design==='2'?9:4)+'"/><path d="M42 470V162 Q42 45 150 45 Q258 45 258 162V470" fill="none" stroke="'+gold+'" stroke-width="1.5" opacity=".7"/>';
+ const coverPhoto='<rect x="73" y="105" width="154" height="170" rx="'+(design==='4'?76:8)+'" fill="'+accent+'" stroke="'+gold+'" stroke-width="5"/><circle cx="150" cy="158" r="35" fill="'+p[2]+'" opacity=".75"/><path d="M91 258 Q102 205 150 205 Q198 205 209 258Z" fill="'+p[2]+'" opacity=".75"/><path d="M85 119 Q150 82 215 119" fill="none" stroke="#fff" stroke-width="2" opacity=".4"/>';
+ const insidePhoto='<rect x="48" y="75" width="204" height="112" rx="7" fill="'+accent+'" stroke="'+gold+'" stroke-width="4"/><path d="M48 166 L105 118 L142 150 L176 111 L252 170" fill="none" stroke="'+p[2]+'" stroke-width="5" opacity=".75"/>';
+ const coverContent='<text x="150" y="92" font-size="12" letter-spacing="3">'+title+'</text>'+coverPhoto+'<text x="150" y="320" font-size="26" font-weight="bold">'+name+'</text><path d="M82 340H218" stroke="'+gold+'" stroke-width="2"/><text x="150" y="367" font-size="12">MINGGU, 20 JUNI 2027</text><text x="150" y="405" font-size="11">Kepada Yth. Bapak / Ibu</text><text x="150" y="425" font-size="12">Nama Tamu</text>';
+ const insideContent=insidePhoto+'<text x="150" y="225" font-size="12" letter-spacing="2">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</text><text x="150" y="260" font-size="13">Dengan hormat kami mengundang</text><text x="150" y="295" font-size="23" font-weight="bold">'+name+'</text><path d="M65 315H235" stroke="'+gold+'" stroke-width="2"/><text x="150" y="345" font-size="13">Hari / Tanggal</text><text x="150" y="368" font-size="12">Waktu dan tempat acara</text><rect x="65" y="390" width="170" height="34" rx="17" fill="'+gold+'" opacity=".85"/><text x="150" y="412" font-size="10" fill="'+p[0]+'">LIHAT DETAIL ACARA</text>';
+ const frame=design==='3'?'<rect x="17" y="17" width="266" height="466" rx="4" fill="none" stroke="'+gold+'" stroke-width="6"/><path d="M17 70L70 17M230 17L283 70M17 430L70 483M230 483L283 430" stroke="'+accent+'" stroke-width="8"/>':design==='4'?'<rect x="12" y="12" width="276" height="476" rx="135" fill="none" stroke="'+gold+'" stroke-width="4"/>':arch;
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 500"><defs>'+pattern+'<linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+bg+'"/><stop offset="1" stop-color="'+(inside?p[3]:p[0])+'"/></linearGradient></defs><rect width="300" height="500" rx="14" fill="url(#shade)"/><rect x="8" y="8" width="284" height="484" rx="12" fill="url(#pat)" opacity=".55"/>'+frame+floral+'<g fill="'+fg+'" text-anchor="middle" font-family="Georgia,serif">'+(inside?insideContent:coverContent)+'</g><text x="150" y="470" fill="'+gold+'" text-anchor="middle" font-size="10" letter-spacing="2">✦ UNYIL INVITATION ✦</text></svg>';
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 function openThemeGallery(theme){
